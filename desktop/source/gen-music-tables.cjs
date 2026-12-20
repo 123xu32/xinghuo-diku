@@ -1,0 +1,1 @@
+const {step,indexDelta}=require('./music-codec.cjs');require('node:fs').writeFileSync(require('node:path').join(__dirname,'MusicTables.cs'),'partial class MusicTrack {\n static readonly int[] Step={'+step.join(',')+'}, Delta={'+indexDelta.join(',')+'};\n}\n');

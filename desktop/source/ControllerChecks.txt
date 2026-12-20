@@ -1,0 +1,20 @@
+ void ExpectPad(string expr,string title){if(js.Eval("!!("+expr+")")!="true")throw new Exception("Controller check: "+title);}
+ string ControllerChecks(){
+  Controllers.Verify();
+  double n=1300;
+  int[] b=new int[16];double[] axes=new double[4];var pad=new{id="pad-one",buttons=b,axes=axes};
+  js.Eval("last=0;draftRole=0;switchTo('home');render()");
+  Step(n+=20,pad);b[0]=1;Step(n+=20,pad);ExpectPad("state==='prepare'","A opens hall");
+  b[0]=0;Step(n+=20,pad);b[9]=1;Step(n+=20,pad);ExpectPad("state==='room'","Menu enters dungeon");
+  b[9]=0;axes[0]=.1;js.Eval("var inputX=hero.x;rocks=[];enemies=[]");Step(n+=20,pad);ExpectPad("hero.x===inputX","stick dead zone");
+  axes[0]=.9;axes[3]=-.95;Step(n+=20,pad);ExpectPad("hero.x>inputX&&bullets.length===0","move and aim");
+  axes[0]=0;b[7]=1;Step(n+=20,pad);ExpectPad("bullets.length===1&&Math.abs(bullets[0].a+Math.PI/2)<.03","right trigger fires toward right stick");
+  b[7]=0;axes[3]=0;b[5]=1;Step(n+=20,pad);ExpectPad("hero.spell===1","bumper switches weapon");
+  b[5]=0;b[0]=1;Step(n+=20,pad);ExpectPad("hero.roll>0","A dodges");
+  Step(n+=20,null);ExpectPad("state==='pause'&&!connected","unplug pauses");
+  b[0]=0;b[9]=1;var second=new{id="pad-two",buttons=b,axes=axes};
+  Step(n+=20,second);ExpectPad("state==='pause'&&connected&&!padFire","held reconnect does not act");
+  b[9]=0;Step(n+=20,second);b[9]=1;Step(n+=20,second);ExpectPad("state==='room'","reconnected pad resumes");
+  b[9]=0;Step(n+=20,second);js.Eval("equip(6);hero.roll=0;hero.lock=0");b[6]=1;Step(n+=20,second);ExpectPad("hero.guard","left trigger guards");
+  return " controller=movement,aim,fire,dodge,weapons,guard,unplug,reconnect";
+ }

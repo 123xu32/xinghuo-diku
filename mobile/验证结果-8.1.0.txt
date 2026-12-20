@@ -1,0 +1,40 @@
+﻿《星火地窟》手机版 8.1.0 验证结果
+执行日期：2026-12-20
+
+1. mobile-test.cjs 通过
+   844x390、915x412、740x360、1280x720、390x844
+   非 room 隐藏战斗 HUD，room 显示，暂停/竖屏隐藏并暂停，旧画布触控禁用，近战/远程格挡适配，随从和骑乘状态，pointercancel 和失焦输入清理通过。
+
+2. touch-flow-test.cjs 通过
+   仅用触摸事件完成封面 → 星辉殿 → 选角 → 第一层 → 专属技/翻滚/换武器/骑乘入口 → 暂停/继续 → 祝福 → 金灯铺购买/离开 → 首个首领与契约 → 终幕结算 → 再来一局。
+   清场和首领击败使用隔离测试上下文加速，菜单和操作入口仍由触摸事件触发。
+
+3. pwa-test.cjs 通过
+   manifest、Service Worker、首次加载、断网刷新和离线启动通过。
+
+4. music-test.cjs 通过手机版 HTML
+   三阶段音轨解码为约 239.05 秒、189.05 秒、247.04 秒，均双声道。封面/大厅、第一层、首领后、契约、祝福、商店、终幕、结算和再开局阶段检查通过。
+
+5. finale-test.cjs 通过
+   终幕淡黑、独立结算、跳过、奖励只记录一次、返回大厅和剧场回放通过。
+
+6. browser-test.cjs 通过
+   8.0.10.3 桌面手柄菜单、移动、瞄准、开火、断连暂停和恢复输入回归通过。
+
+7. performance-test.cjs
+   844x390、高 DPR Edge 模拟。自动化性能采样出现环境抖动：较稳定的一次为冷启动 1227 ms、92 帧、平均 21.74 ms、最大 100 ms、JS heap 97.4 MB，后续受 Edge 进程/文件扫描影响的一次为冷启动 5007 ms、19 帧、平均 103.50 ms、最大 383.3 ms、JS heap 50.4 MB。未将抖动结果冒充实体手机性能。
+
+8. 截图
+   mobile-home-landscape.png
+   mobile-room-touch.png
+   mobile-bless-touch.png
+   mobile-shop-touch.png
+   mobile-final-touch.png
+   mobile-offline-landscape.png
+   mobile-portrait-guide.png
+
+实体 Android/iOS、真实音频设备、真实刘海/挖孔、PWA 安装和 APK 未验证。旧 8.0.10.3 发布目录未修改。
+
+
+
+

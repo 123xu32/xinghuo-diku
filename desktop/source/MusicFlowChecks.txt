@@ -1,0 +1,16 @@
+ string MusicFlowChecks(){
+  return js.Eval(@"(function(){
+   function check(i,s){if(trackID()!==i||state!==s)throw Error('BGM: '+s+' track='+trackID());}
+   switchTo('home');check(0,'home');prep();check(0,'prepare');reset();check(1,'room');
+   let first=runNumber;room=5;startRoom();check(1,'film');finishAct();check(1,'room');
+   pause();check(1,'pause');pause();check(1,'room');
+   damage(monarch,99999);update(.01);check(2,'film');finishAct();check(2,'pact');
+   venture();check(2,'room');reward();check(2,'bless');visit('bless');check(2,'shop');leaveStore();check(2,'bless');
+   choose(0);check(2,'film');finishAct();damage(monarch,99999);update(.01);check(2,'roar');finishRoar();
+   damage(monarch,99999);update(.01);check(2,'film');reel.q=2.4;skipAct();update(.25);update(.35);check(2,'win');
+   back();check(0,'home');openTheatre();playAct(3,true);check(0,'film');finishAct();check(0,'theatre');
+   back();prep();reset();check(1,'room');if(runNumber!==first+1)throw Error('BGM run identity');
+   hero.inv=0;hurt(99);check(1,'dead');reset();check(1,'room');if(runNumber!==first+2)throw Error('BGM retry identity');
+   return ' music-flow=ok';
+  })()");
+ }

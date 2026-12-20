@@ -1,7 +1,7 @@
 # 手机版 8.1.2
 
 - 下载：[Releases · v8.1.2-mobile](https://github.com/123xu32/xinghuo-diku/releases/tag/v8.1.2-mobile)
-- Release 附件：`星火地窟-手机版-8.1.2.apk`、`星火地窟-手机版-8.1.2.html`
+- Release 附件：`XinghuoDiku-Mobile-8.1.2.apk`、`XinghuoDiku-Mobile-8.1.2.html`
 - 文档：[8.1.2-性能优化说明.md](8.1.2-性能优化说明.md)、[8.1.1-APK说明.md](8.1.1-APK说明.md)、[研发记录-8.1.0.md](研发记录-8.1.0.md)、[验证结果-8.1.0.txt](验证结果-8.1.0.txt)
 - 截图：[screenshots/](screenshots/)
 - 源码：[source/](source/)（说明见 [source/README.md](source/README.md)）
@@ -18,8 +18,8 @@
 
 ## 手机使用
 
-- **APK（推荐）**：把 `星火地窟-手机版-8.1.2.apk` 传到 Android 手机，在文件管理器中点开安装；系统提示“外部来源应用”时允许当前文件管理器安装。应用固定横屏、全屏沉浸运行，无任何权限、完全离线。应用使用系统 WebView 渲染本地页面，建议保持 Android System WebView 为较新版本。
-- **单文件 HTML**：用 Android Chrome/Edge 或 iOS Safari 直接打开 `星火地窟-手机版-8.1.2.html`（约 39.8 MB）。首次触摸会解锁音频；建议横屏游玩，竖屏会显示横屏引导。部分手机文件管理器/浏览器限制本地文件打开时，请改用浏览器“打开文件”或先通过本地静态服务器访问。
+- **APK（推荐）**：把 `XinghuoDiku-Mobile-8.1.2.apk` 传到 Android 手机，在文件管理器中点开安装；系统提示“外部来源应用”时允许当前文件管理器安装。应用固定横屏、全屏沉浸运行，无任何权限、完全离线。应用使用系统 WebView 渲染本地页面，建议保持 Android System WebView 为较新版本。
+- **单文件 HTML**：用 Android Chrome/Edge 或 iOS Safari 直接打开 `XinghuoDiku-Mobile-8.1.2.html`（约 39.8 MB）。首次触摸会解锁音频；建议横屏游玩，竖屏会显示横屏引导。部分手机文件管理器/浏览器限制本地文件打开时，请改用浏览器“打开文件”或先通过本地静态服务器访问。
 
 ## 触屏方案（8.1.0 起）
 

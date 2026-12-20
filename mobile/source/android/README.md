@@ -15,7 +15,7 @@
 
 需要 JDK 17、Android build-tools 34.0.0 与 Android platform 34（`android.jar`）：
 
-1. 把 Release 中的 `星火地窟-手机版-8.1.2.html` 复制为 `assets/index.html`。
+1. 把 Release 中的 `XinghuoDiku-Mobile-8.1.2.html` 复制为 `assets/index.html`。
 2. `aapt2 compile --dir res -o compiled.zip`
 3. `aapt2 link -o base.apk -I android.jar --manifest AndroidManifest.xml compiled.zip --java gen -A assets -0 html --min-sdk-version 26 --target-sdk-version 34 --version-code 80107 --version-name 8.1.2`
 4. `javac -source 8 -target 8 -bootclasspath android.jar -classpath android.jar -d obj src/com/xinghuo/embervault/MainActivity.java`（包含匿名内部类），全部 class 打成 `classes.jar` 后交给 `d8 --release --min-api 26 --lib android.jar --output dex classes.jar`

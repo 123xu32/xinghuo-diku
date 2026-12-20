@@ -1,7 +1,7 @@
 # 桌面版 8.0.10.3
 
 - 下载：[Releases · v8.0.10.3-desktop](https://github.com/123xu32/xinghuo-diku/releases/tag/v8.0.10.3-desktop)
-- Release 附件：`星火地窟-金灯迷城-8.0.10.3.exe`（Windows 桌面版）、`星火地窟-金灯迷城-8.0.10.3.html`（单文件离线网页版）
+- Release 附件：`XinghuoDiku-Desktop-8.0.10.3.exe`（Windows 桌面版）、`XinghuoDiku-Desktop-8.0.10.3.html`（单文件离线网页版）
 - 研发记录：[星火地窟-研发记录.md](星火地窟-研发记录.md)
 - 截图：[screenshots/](screenshots/)
 - 源码脚本：[source/](source/)（说明见 [source/README.md](source/README.md)）

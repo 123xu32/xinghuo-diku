@@ -36,8 +36,8 @@
 
 Release 附件：
 
-- `星火地窟-金灯迷城-8.0.10.3.exe` — Windows 桌面版，双击运行（免安装）。
-- `星火地窟-金灯迷城-8.0.10.3.html` — 单文件离线网页版，用桌面浏览器直接打开。
+- `XinghuoDiku-Desktop-8.0.10.3.exe` — Windows 桌面版，双击运行（免安装）。
+- `XinghuoDiku-Desktop-8.0.10.3.html` — 单文件离线网页版，用桌面浏览器直接打开。
 
 版本要点：修复终幕「镜底重明」多余头像；上线三阶段离线配乐；保留手柄兼容与终幕淡黑、独立结算、过渡期输入保护。详见 [桌面版研发记录](desktop/星火地窟-研发记录.md)。存档位置 `%LOCALAPPDATA%\EmberVault8\profile.json`；桌面快捷方式若仍指向旧版 exe，请手动改为指向本版。
 
@@ -45,8 +45,8 @@ Release 附件：
 
 Release 附件：
 
-- `星火地窟-手机版-8.1.2.apk` — Android 8.0 及以上（minSdk 26，targetSdk 34），**不申请任何权限、完全离线**；与 8.1.1 同签名，可直接覆盖升级。把 APK 传到手机后点开安装即可。
-- `星火地窟-手机版-8.1.2.html` — 单文件离线网页版，用手机浏览器打开（Android Chrome/Edge、iOS Safari）。首次触摸后解锁音频，建议横屏游玩，竖屏会显示横屏引导；部分手机若限制直接用浏览器打开本地文件，建议改用 APK。
+- `XinghuoDiku-Mobile-8.1.2.apk` — Android 8.0 及以上（minSdk 26，targetSdk 34），**不申请任何权限、完全离线**；与 8.1.1 同签名，可直接覆盖升级。把 APK 传到手机后点开安装即可。
+- `XinghuoDiku-Mobile-8.1.2.html` — 单文件离线网页版，用手机浏览器打开（Android Chrome/Edge、iOS Safari）。首次触摸后解锁音频，建议横屏游玩，竖屏会显示横屏引导；部分手机若限制直接用浏览器打开本地文件，建议改用 APK。
 
 真机验证情况：8.1.2 APK 仅在测试真机（Android 16）上做过安装、启动和帧率验证；其他 Android 机型、iOS 与真实音频设备（扬声器/耳机）未验证。详见 [手机版说明](mobile/README.md)。
 

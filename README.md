@@ -47,6 +47,7 @@ Release 附件：
 
 - `XinghuoDiku-Mobile-8.1.2.apk` — Android 8.0 及以上（minSdk 26，targetSdk 34），**不申请任何权限、完全离线**；与 8.1.1 同签名，可直接覆盖升级。把 APK 传到手机后点开安装即可。
 - `XinghuoDiku-Mobile-8.1.2.html` — 单文件离线网页版，用手机浏览器打开（Android Chrome/Edge、iOS Safari）。首次触摸后解锁音频，建议横屏游玩，竖屏会显示横屏引导；部分手机若限制直接用浏览器打开本地文件，建议改用 APK。
+- **旧版 PWA 站点包**（8.1.0，可选）：[Releases · v8.1.0-mobile-pwa](https://github.com/123xu32/xinghuo-diku/releases/tag/v8.1.0-mobile-pwa) 提供 `XinghuoDiku-Mobile-PWA-8.1.0.zip`——解压后部署到任意 HTTPS 静态托管，首次联网加载后可断网启动，并可通过浏览器“添加到主屏幕”安装。它是 8.1.0 的旧版站点，不含 8.1.2 的性能优化。
 
 真机验证情况：8.1.2 APK 仅在测试真机（Android 16）上做过安装、启动和帧率验证；其他 Android 机型、iOS 与真实音频设备（扬声器/耳机）未验证。详见 [手机版说明](mobile/README.md)。
 
@@ -72,11 +73,23 @@ mobile/
   source/                     手机版构建/测试脚本与 Android WebView 外壳（不含签名密钥）
 ```
 
+## 附件文件名对照
+
+GitHub Releases 会清理中文附件名，因此发布时统一使用英文文件名，内容与本地原文件一致（SHA-256 见各 Release 说明）：
+
+| 中文原文件名 | GitHub Release 附件名 |
+| --- | --- |
+| `星火地窟-金灯迷城-8.0.10.3.exe` | `XinghuoDiku-Desktop-8.0.10.3.exe` |
+| `星火地窟-金灯迷城-8.0.10.3.html` | `XinghuoDiku-Desktop-8.0.10.3.html` |
+| `星火地窟-手机版-8.1.2.apk` | `XinghuoDiku-Mobile-8.1.2.apk` |
+| `星火地窟-手机版-8.1.2.html` | `XinghuoDiku-Mobile-8.1.2.html` |
+| `星火地窟-手机版-PWA-8.1.0.zip` | `XinghuoDiku-Mobile-PWA-8.1.0.zip` |
+
 ## 说明与限制
 
 - **安装包和单文件 HTML 不提交进 Git 历史**，统一作为 Releases 附件发布；仓库只放文档、截图与源码脚本。
 - **源码是各版本工作目录的快照**：`desktop/source/` 与 `mobile/source/` 保留了补丁、生成、测试脚本和 Android 外壳，但原构建还依赖更早的工程目录（8.0.10 及之前）以及音频/音效/图集等二进制资源包；本仓库不是可一键重建的完整发行源码包。
-- 手机版 8.1.0 曾提供 PWA 站点（需 HTTPS 部署），当前最新的 8.1.2 以 APK 与单文件 HTML 交付，PWA 包未随本仓库发布。
+- 手机版 8.1.0 的 PWA 站点包已发布在 [v8.1.0-mobile-pwa](https://github.com/123xu32/xinghuo-diku/releases/tag/v8.1.0-mobile-pwa)（旧版，需 HTTPS 部署；当前最新的 8.1.2 仍以 APK 与单文件 HTML 交付，PWA 未重新打包为 8.1.2）。
 - **APK 签名密钥不在仓库中**（`.gitignore` 也排除了 keystore 与签名配置）；后续 APK 升级需沿用同一密钥，否则已安装用户需先卸载重装。
 - 本仓库暂无开源许可证，保留所有权利。
 - 已知未验证项：实体手柄具体型号、其他 Android 机型与 iOS、真机扬声器/耳机、刘海/挖孔屏、真实来电恢复等。

@@ -12,7 +12,7 @@
 
 | 版本 | 日期 | 内容 |
 | --- | --- | --- |
-| 8.1.0 | 2026-12-20 | 手机触屏适配：双拇指操作、自适应按钮、触屏教学、安全区/横竖屏/全屏、首次触摸解锁音频；交付单文件 HTML 与 PWA 站点包（PWA 包未随本仓库发布） |
+| 8.1.0 | 2026-12-20 | 手机触屏适配：双拇指操作、自适应按钮、触屏教学、安全区/横竖屏/全屏、首次触摸解锁音频；交付单文件 HTML 与 PWA 站点包（PWA 包见旧版发布 [v8.1.0-mobile-pwa](https://github.com/123xu32/xinghuo-diku/releases/tag/v8.1.0-mobile-pwa)） |
 | 8.1.1 | 2026-12-20 | 封装 Android APK（`com.xinghuo.embervault`，versionCode 80103，无权限、完全离线）；修复 80101/80102 启动闪退；在 测试真机（Android 16）真机安装并进入游戏 |
 | 8.1.2 | 2026-12-20 | 性能优化：内部画布 1440×810 → 960×540；星辉殿未选中角色离屏缓存；非 Boss 房间地板/围墙缓存为底图。同机真机实测星辉殿约 17–30 → 122.4 fps、第一层战斗约 57.9 → 70.2 fps；APK versionCode 80107，与 8.1.1 同签名可覆盖升级 |
 
@@ -20,6 +20,7 @@
 
 - **APK（推荐）**：把 `XinghuoDiku-Mobile-8.1.2.apk` 传到 Android 手机，在文件管理器中点开安装；系统提示“外部来源应用”时允许当前文件管理器安装。应用固定横屏、全屏沉浸运行，无任何权限、完全离线。应用使用系统 WebView 渲染本地页面，建议保持 Android System WebView 为较新版本。
 - **单文件 HTML**：用 Android Chrome/Edge 或 iOS Safari 直接打开 `XinghuoDiku-Mobile-8.1.2.html`（约 39.8 MB）。首次触摸会解锁音频；建议横屏游玩，竖屏会显示横屏引导。部分手机文件管理器/浏览器限制本地文件打开时，请改用浏览器“打开文件”或先通过本地静态服务器访问。
+- **PWA 站点（8.1.0，旧版，可选）**：下载 [v8.1.0-mobile-pwa](https://github.com/123xu32/xinghuo-diku/releases/tag/v8.1.0-mobile-pwa) 的 `XinghuoDiku-Mobile-PWA-8.1.0.zip`，解压后把站点目录部署到任意 HTTPS 静态托管（如 GitHub Pages、Cloudflare Pages、Netlify）；手机浏览器首次联网加载后由 Service Worker 缓存，可断网启动并通过“添加到主屏幕”安装。本地预览可在解压目录运行 `python -m http.server 8000` 后访问 `http://127.0.0.1:8000/`。该包基于 8.1.0，不含 8.1.2 的性能优化。
 
 ## 触屏方案（8.1.0 起）
 
@@ -48,5 +49,5 @@
 
 - 性能数据与真机验证只覆盖上述一台测试手机；其他 Android 机型、系统版本、iOS、真机扬声器/耳机、刘海/挖孔、真实来电恢复和 PWA 安装流程未现场验证。
 - 2x 渲染的像素比 3x 画面略柔；星辉殿未选中角色的细节动画为缓存帧；战斗约 70 fps，未锁 120 fps。
-- 本仓库不含手机版 8.1.0 的 PWA 站点压缩包（`manifest.webmanifest`、Service Worker 与图标）；当前最新版本以 APK 与单文件 HTML 交付。
+- PWA 站点包为 8.1.0 旧版（当前最新为 8.1.2 APK/HTML），未重新打包 8.1.2；PWA 安装流程未在真实手机上现场验证。
 - 本仓库不含 APK 签名密钥（`keystore/` 与 `signing.properties`）；自行构建 APK 需生成新密钥并对 `MainActivity` 与 WebView 资源签名。
